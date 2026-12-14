@@ -29,6 +29,8 @@ export function CodeBlock({ children, ...props }: React.ComponentProps<"pre">) {
     const pre = ref.current;
     if (!pre) return;
     const measure = () => {
+      // Hidden tab panels have no layout yet; measure again when they show.
+      if (pre.offsetHeight === 0) return;
       const all = pre.querySelectorAll("[data-line]");
       setLines(all.length);
       if (all.length <= COLLAPSE_AFTER) return setWindowHeight(null);
@@ -37,8 +39,9 @@ export function CodeBlock({ children, ...props }: React.ComponentProps<"pre">) {
       setWindowHeight(Math.round(edge - top));
     };
     measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
+    const observer = new ResizeObserver(measure);
+    observer.observe(pre);
+    return () => observer.disconnect();
   }, []);
 
   async function copy() {

@@ -169,7 +169,7 @@ export const componentItems: RegistryItem[] = [
     slug: "callout",
     name: "Callout",
     description: "Highlighted note, tip or warning for blog posts.",
-    files: ["src/components/blog/parts.tsx"],
+    files: ["src/components/blog/callout.tsx"],
     preview: (
       <div className="w-full max-w-md space-y-3 [&_aside]:mt-0">
         <Callout type="tip">Change one thing at a time so you can tell what helped.</Callout>

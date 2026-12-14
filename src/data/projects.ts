@@ -78,4 +78,28 @@ export const projects: Project[] = [
       "Clerk",
     ],
   },
+  {
+    name: "Taskito",
+    start: "01/12/2026",
+    href: "https://todo-app-v2-0-one.vercel.app",
+    github: "https://github.com/CodedByYash/todo-app-v2.0",
+    tagline: "A Task Manager For Planning And Reviewing Your Day",
+    points: [
+      "Built a full-stack task manager with Next.js, TypeScript, Prisma and Postgres, with every backend API written from scratch.",
+      "Built authentication with NextAuth, including Google and GitHub sign-in, and deployed it on Vercel.",
+    ],
+    tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "NextAuth", "Tailwind CSS"],
+  },
+  {
+    name: "Portfolio Website",
+    start: "15/10/2026",
+    href: "https://yashgawade-com.vercel.app",
+    github: "https://github.com/CodedByYash/yashgawade.com",
+    tagline: "This Site: A Portfolio With A Blog, Components And Blocks",
+    points: [
+      "Built it with Next.js, React and Tailwind, with a registry of reusable components and page blocks that show their own source code.",
+      "Wrote an MDX blog system with custom components, plus Motion-based animations, a Ctrl+K search and light and dark themes.",
+    ],
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion", "MDX"],
+  },
 ];
