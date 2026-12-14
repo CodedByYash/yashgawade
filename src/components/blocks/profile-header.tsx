@@ -1,7 +1,7 @@
+import Image from "next/image";
 import { BlurReveal } from "@/components/blur-reveal";
 import { Icon } from "@/components/icon";
-import { CharacterStory } from "@/components/blocks/character-story";
-import { Enter, NameReveal } from "@/components/motion";
+import { Enter, Glint, NameReveal } from "@/components/motion";
 import { Band } from "@/components/panel";
 import { profile } from "@/data/profile";
 
@@ -11,7 +11,19 @@ export function ProfileHeader({ headingAs: Heading = "h1" }: { headingAs?: "h1" 
     <Band edge="none" columnClassName="flex min-h-[100px]">
       {/* A dashed rail separates the avatar from the name, as in the design. */}
       <div className="shrink-0 border-r border-dashed border-line">
-        <CharacterStory size={100} />
+        <div className="relative size-[100px] rounded-full">
+          <Enter as="div" kind="rise" duration={0.6} className="size-[100px] rounded-full">
+          <Image
+            src={profile.avatar}
+            alt={profile.name}
+            width={100}
+            height={100}
+            priority
+            className="size-[100px] rounded-full object-cover"
+          />
+          </Enter>
+          <Glint />
+        </div>
       </div>
       <div className="flex min-w-0 flex-1 flex-col pt-[33px]">
         <div className="flex h-[35px] items-center gap-2.5 border-y border-line px-4">

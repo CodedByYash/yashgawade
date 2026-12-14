@@ -88,7 +88,7 @@ export function Callout({
       <motion.span
         aria-hidden
         className="absolute inset-y-0 left-0 w-0.5 origin-top bg-(--tint)"
-        variants={{ rest: { scaleY: 0.3 }, hover: { scaleY: 1, transition: { duration: 0.3, ease } } }}
+        variants={{ rest: { scaleY: 0 }, hover: { scaleY: 1, transition: { duration: 0.3, ease } } }}
       />
       <motion.span
         className="mt-0.5 flex size-[22px] shrink-0 items-center justify-center text-(--tint)"

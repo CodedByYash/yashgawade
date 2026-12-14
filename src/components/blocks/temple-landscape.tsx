@@ -73,6 +73,17 @@ const PALETTES: Record<"ink" | "color", Palette> = {
   },
 };
 
+/** Props for a part of the picture that fades up into place once the block scrolls into view. */
+const reveal = (on: boolean, delay: number, rise = 10) =>
+  on
+    ? ({
+        initial: { opacity: 0, y: rise },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, amount: 0.25 },
+        transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] as const },
+      } as const)
+    : {};
+
 const rng = (seed: number) => {
   let s = seed;
   return () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -305,27 +316,47 @@ export function TempleLandscape({ palette = "ink", animated = true }: { palette?
     return Array.from({ length: 16 }, (_, i) => ({ x: r() * W, y: WATER + 10 + i * 6.2, w: 40 + r() * 110, d: 7 + r() * 8 }));
   }, []);
 
-  const scene = (
+  const buildScene = (on: boolean) => (
     <g>
       {bands.map((b, i) => {
         const shade = p.hill[Math.min(p.hill.length - 1, Math.floor((i / bands.length) * p.hill.length))];
+        // The hill builds from the waterline up, one band of trees after another.
         return (
-          <g key={i}>
+          <motion.g key={i} {...reveal(on, 0.15 + (bands.length - i) * 0.035, 8)}>
             <path d={b.trunks} fill={p.trunk} />
             <path d={b.d} fill={shade} />
             <path d={b.blossom} fill={p.blossom} />
-          </g>
+          </motion.g>
         );
       })}
-      <Pagoda x={500} base={124} p={p} />
-      <Hall x={596} y={222} p={p} />
-      <Torii x={738} y={246} p={p} />
-      <House x={110} y={300} w={30} p={p} />
-      <House x={150} y={304} w={26} p={p} />
-      <House x={196} y={300} w={34} p={p} />
-      <House x={790} y={300} w={30} p={p} />
-      <House x={834} y={304} w={28} p={p} />
-      <Bridge p={p} />
+      <motion.g {...reveal(on, 1.25, 16)}>
+        <Pagoda x={500} base={124} p={p} />
+      </motion.g>
+      <motion.g {...reveal(on, 1.45, 12)}>
+        <Hall x={596} y={222} p={p} />
+      </motion.g>
+      <motion.g {...reveal(on, 1.6, 12)}>
+        <Torii x={738} y={246} p={p} />
+      </motion.g>
+      <motion.g {...reveal(on, 1.7, 6)}>
+        <House x={110} y={300} w={30} p={p} />
+        <House x={150} y={304} w={26} p={p} />
+        <House x={196} y={300} w={34} p={p} />
+        <House x={790} y={300} w={30} p={p} />
+        <House x={834} y={304} w={28} p={p} />
+      </motion.g>
+      <motion.g
+        {...(on
+          ? {
+              initial: { clipPath: "inset(0 100% 0 0)" },
+              whileInView: { clipPath: "inset(0 0% 0 0)" },
+              viewport: { once: true, amount: 0.25 },
+              transition: { duration: 1.3, delay: 1.8, ease: [0.22, 1, 0.36, 1] as const },
+            }
+          : {})}
+      >
+        <Bridge p={p} />
+      </motion.g>
     </g>
   );
 
@@ -340,12 +371,10 @@ export function TempleLandscape({ palette = "ink", animated = true }: { palette?
           <rect x="0" y={WATER} width={W} height={H - WATER} fill={`url(#${id}f)`} />
         </mask>
       </defs>
-      <motion.g initial={reduce ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 1.1 }}>
-        {scene}
-      </motion.g>
+      {buildScene(!reduce)}
       <rect x="0" y={WATER} width={W} height={H - WATER} fill={p.water} />
       <g mask={`url(#${id}m)`} opacity={0.6}>
-        <g transform={`translate(0 ${WATER}) scale(1 -0.34) translate(0 ${-WATER})`}>{scene}</g>
+        <g transform={`translate(0 ${WATER}) scale(1 -0.34) translate(0 ${-WATER})`}>{buildScene(false)}</g>
       </g>
       {ripples.map((r, i) => (
         <motion.path
