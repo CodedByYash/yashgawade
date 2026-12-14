@@ -4,13 +4,15 @@ import { useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { profile } from "@/data/profile";
+import { SPRITE_PALETTE, SPRITE_ROWS } from "@/components/blocks/yash-sprite";
 
 /* A small pixel-art version of Yash that goes through his day. It starts with
  * a short intro (laptop, coffee, code, a tick), then settles into whatever he
  * is doing right now in his own time zone. Everything is drawn on a 50x50
  * grid with rectangles, so it stays crisp at any size. */
 
-const N = 50;
+const N = 80;
+const SCALE = 5;
 
 type Scene = "laptop" | "coffee" | "code" | "done" | "sleep" | "morning" | "meal" | "music" | "nap" | "windDown";
 type Slot = { from: number; label: string; scene: Scene };
@@ -37,291 +39,257 @@ function nowInZone() {
 }
 
 const C = {
-  hair: "#15151c",
-  skin: "#f1c9a5",
-  skinShade: "#d9a981",
-  eye: "#5a3320",
-  hood: "#1f3a6b",
-  hoodShade: "#162b52",
-  string: "#f4f4f4",
-  phone: "#35e08a",
-  cup: "#2fae6b",
-  cupDark: "#1e8250",
+  skin: "#fcd9b0",
+  skinShade: "#e8b48a",
+  lash: "#0b0b18",
+  iris: "#8a3a2a",
+  irisLight: "#d9715a",
+  white: "#ffffff",
   desk: "#8b5a3a",
   deskDark: "#6b4228",
-  laptop: "#b9bfcc",
+  laptop: "#c3c9d6",
   laptopDark: "#8d94a4",
   mug: "#f4f4f4",
   coffee: "#6b3b1f",
-  steam: "#ffffffaa",
-  bed: "#c0392b",
-  pillow: "#f4f4f4",
+  blanket: "#c0392b",
+  blanketLight: "#e05545",
   sun: "#ffc83d",
   moon: "#f6efc2",
   plate: "#f4f4f4",
   food: "#e8833a",
+  leaf: "#5cb85c",
   note: "#ff6b9d",
   green: "#35e08a",
+  page: "#f4ead2",
+  pageDark: "#c4b48a",
+  ink: "#9a8a66",
 };
 
 type Ctx = CanvasRenderingContext2D;
 const r = (c: Ctx, x: number, y: number, w: number, h: number, color: string) => {
   c.fillStyle = color;
-  c.fillRect(x, y, w, h);
+  c.fillRect(Math.round(x), Math.round(y), w, h);
 };
 
-type Face = "open" | "closed" | "smile";
+/** The pixelated portrait, painted once and reused for every frame. */
+let spriteCache: HTMLCanvasElement | null = null;
+function sprite() {
+  if (spriteCache) return spriteCache;
+  const cv = document.createElement("canvas");
+  cv.width = cv.height = N;
+  const c = cv.getContext("2d")!;
+  SPRITE_ROWS.forEach((row, y) => {
+    for (let x = 0; x < N; x++) {
+      c.fillStyle = SPRITE_PALETTE[parseInt(row[x], 36)];
+      c.fillRect(x, y, 1, 1);
+    }
+  });
+  spriteCache = cv;
+  return cv;
+}
 
-/** Head, hair and green headphones, with the face centred on x = 25. */
-function head(c: Ctx, y: number, face: Face, tilt = 0) {
-  const x = 18 + tilt;
-  // spiky hair behind and above
-  r(c, x, y - 1, 14, 4, C.hair);
-  r(c, x + 1, y - 4, 3, 4, C.hair);
-  r(c, x + 5, y - 6, 3, 6, C.hair);
-  r(c, x + 9, y - 4, 3, 4, C.hair);
-  r(c, x + 12, y - 2, 2, 3, C.hair);
-  // face
-  r(c, x + 1, y + 3, 12, 11, C.skin);
-  r(c, x + 1, y + 12, 12, 2, C.skinShade);
-  // fringe
-  r(c, x + 1, y + 3, 4, 2, C.hair);
-  r(c, x + 9, y + 3, 4, 2, C.hair);
-  r(c, x + 5, y + 3, 4, 1, C.hair);
-  // eyes
-  if (face === "closed") {
-    r(c, x + 3, y + 8, 3, 1, C.hair);
-    r(c, x + 8, y + 8, 3, 1, C.hair);
-  } else {
-    r(c, x + 3, y + 7, 3, 3, C.eye);
-    r(c, x + 8, y + 7, 3, 3, C.eye);
-    r(c, x + 3, y + 7, 1, 1, "#fff");
-    r(c, x + 8, y + 7, 1, 1, "#fff");
+/** Eyes are tiny at this size, so they are redrawn by hand: brown iris, a bright highlight, dark lashes. */
+const EYES: [number, number][] = [
+  [30, 46],
+  [46, 43],
+];
+function eyes(c: Ctx, mode: "open" | "closed" | "half") {
+  for (const [x, y] of EYES) {
+    if (mode === "closed") {
+      r(c, x, y, 6, 4, C.skin);
+      r(c, x, y + 2, 6, 1, C.lash);
+      r(c, x + 1, y + 3, 4, 1, C.skinShade);
+      continue;
+    }
+    r(c, x, y, 6, 1, C.lash);
+    r(c, x + 1, y + 1, 4, 2, C.iris);
+    r(c, x + 1, y + 1, 1, 1, C.white);
+    r(c, x + 3, y + 2, 2, 1, C.irisLight);
+    r(c, x, y + 3, 6, 1, C.skinShade);
+    if (mode === "half") {
+      r(c, x, y + 1, 6, 2, C.skin);
+      r(c, x, y + 1, 6, 1, C.lash);
+    }
   }
-  if (face === "smile") {
-    r(c, x + 5, y + 12, 4, 1, C.hair);
-    r(c, x + 4, y + 11, 1, 1, C.hair);
-    r(c, x + 9, y + 11, 1, 1, C.hair);
-  } else r(c, x + 6, y + 12, 2, 1, C.skinShade);
-  // headphones: band over the head, cups at the ears
-  r(c, x - 1, y - 1, 16, 1, C.cupDark);
-  r(c, x - 2, y + 5, 3, 7, C.cup);
-  r(c, x + 13, y + 5, 3, 7, C.cup);
-  r(c, x - 2, y + 5, 1, 7, C.cupDark);
-  r(c, x + 15, y + 5, 1, 7, C.cupDark);
-}
-
-function torso(c: Ctx, y: number) {
-  r(c, 15, y, 20, 14, C.hood);
-  r(c, 15, y + 11, 20, 3, C.hoodShade);
-  r(c, 21, y, 8, 3, C.hoodShade); // hood opening
-  r(c, 23, y + 2, 1, 6, C.string);
-  r(c, 26, y + 2, 1, 6, C.string);
-}
-
-function desk(c: Ctx) {
-  r(c, 0, 41, N, 9, C.desk);
-  r(c, 0, 41, N, 1, C.deskDark);
-  r(c, 0, 47, N, 3, C.deskDark);
-}
-
-function laptopBack(c: Ctx, glow = false) {
-  r(c, 14, 31, 22, 11, C.laptop);
-  r(c, 14, 31, 22, 1, C.laptopDark);
-  r(c, 23, 35, 4, 3, glow ? C.green : C.laptopDark);
-  r(c, 12, 41, 26, 2, C.laptopDark);
-}
-
-function arm(c: Ctx, x: number, y: number, w: number, h: number) {
-  r(c, x, y, w, h, C.hood);
-  r(c, x, y + h, w, 2, C.skin);
 }
 
 function zs(c: Ctx, t: number, x: number, y: number) {
-  c.fillStyle = "#cfd8ff";
   for (let i = 0; i < 3; i++) {
-    const p = (t * 0.6 + i / 3) % 1;
-    const s = 2 + i;
-    const zx = x + p * 8 + i * 2;
-    const zy = y - p * 14;
+    const p = (t * 0.5 + i / 3) % 1;
+    const s = 3 + i * 2;
+    const zx = x + p * 8 + i * 3;
+    const zy = y - p * 22;
     c.globalAlpha = 1 - p;
-    r(c, zx, zy, s, 1, "#cfd8ff");
-    r(c, zx + s - 1, zy + 1, 1, 1, "#cfd8ff");
-    r(c, zx, zy + 2, s, 1, "#cfd8ff");
+    r(c, zx, zy, s, 1, "#e6ecff");
+    r(c, zx + s - 1, zy + 1, 1, 1, "#e6ecff");
+    r(c, zx + 1, zy + 2, 1, 1, "#e6ecff");
+    r(c, zx, zy + 3, s, 1, "#e6ecff");
   }
   c.globalAlpha = 1;
 }
 
 function notes(c: Ctx, t: number) {
   for (let i = 0; i < 3; i++) {
-    const p = (t * 0.5 + i / 3) % 1;
-    const x = 36 + Math.sin((p + i) * 6) * 3 + i * 2;
-    const y = 24 - p * 20;
+    const p = (t * 0.45 + i / 3) % 1;
+    const x = 6 + Math.sin((p + i) * 6) * 3 + i * 5;
+    const y = 52 - p * 40;
     c.globalAlpha = 1 - p;
-    r(c, x, y, 2, 2, C.note);
-    r(c, x + 1, y - 4, 1, 4, C.note);
+    r(c, x, y, 3, 3, C.note);
+    r(c, x + 2, y - 6, 1, 6, C.note);
+    r(c, x + 2, y - 6, 3, 1, C.note);
   }
   c.globalAlpha = 1;
-}
-
-function codeBubble(c: Ctx, t: number, bg: string) {
-  r(c, 33, 2, 16, 13, bg);
-  r(c, 33, 2, 16, 1, C.green);
-  const rows = [
-    [1, 5, "#ff6b9d"],
-    [3, 7, "#7ad7ff"],
-    [2, 8, "#ffc83d"],
-    [1, 4, "#35e08a"],
-  ] as const;
-  const lines = Math.min(rows.length, Math.floor(t * 1.4) % (rows.length + 2));
-  for (let i = 0; i < lines; i++) {
-    const [ind, len, col] = rows[i];
-    r(c, 35 + ind, 4 + i * 2.5, len, 1, col);
-  }
-  if (Math.floor(t * 3) % 2 === 0) r(c, 35 + (lines ? rows[lines - 1][0] + rows[lines - 1][1] + 1 : 0), 4 + lines * 2.5, 1, 2, "#fff");
 }
 
 function steam(c: Ctx, t: number, x: number, y: number) {
-  for (let i = 0; i < 2; i++) {
-    const p = (t * 0.8 + i * 0.5) % 1;
-    c.globalAlpha = 1 - p;
-    r(c, x + i * 3 + Math.sin(p * 6 + i) * 1, y - p * 8, 1, 3, "#fff");
+  for (let i = 0; i < 3; i++) {
+    const p = (t * 0.8 + i * 0.35) % 1;
+    c.globalAlpha = (1 - p) * 0.9;
+    r(c, x + i * 3 + Math.sin(p * 6 + i) * 1.5, y - p * 12, 1, 4, "#fff");
   }
   c.globalAlpha = 1;
 }
 
-function draw(c: Ctx, scene: Scene, t: number, dark: boolean) {
-  c.clearRect(0, 0, N, N);
-  const sky = dark ? "#10122a" : "#cfe6ff";
-  const wall = dark ? "#1a1d3b" : "#e9f1ff";
-  const tick = Math.floor(t * 4) % 2;
-  const bubbleBg = dark ? "#0b0c1c" : "#1b1f3a";
+function moon(c: Ctx) {
+  r(c, 7, 7, 9, 9, C.moon);
+  r(c, 3, 3, 9, 9, "#0d1230");
+  r(c, 9, 4, 5, 5, "#0d1230");
+  [[20, 6], [4, 22], [24, 20], [12, 26]].forEach(([x, y]) => r(c, x, y, 1, 1, "#fff"));
+}
 
-  if (scene === "sleep" || scene === "nap") {
-    const night = scene === "sleep";
-    r(c, 0, 0, N, N, night ? "#0d0f26" : sky);
-    if (night) {
-      r(c, 36, 6, 6, 6, C.moon);
-      r(c, 39, 6, 5, 5, "#0d0f26");
-      [[8, 8], [18, 5], [30, 12], [44, 18], [12, 18]].forEach(([x, y], i) => {
-        if ((Math.floor(t * 2) + i) % 3) r(c, x, y, 1, 1, "#fff");
-      });
-    } else r(c, 8, 7, 6, 6, C.sun);
-    r(c, 0, 36, N, 14, C.deskDark);
-    r(c, 0, 30, 8, 8, C.deskDark); // headboard
-    r(c, 4, 33, 12, 6, C.pillow);
-    // head resting on the pillow, drawn sideways with the same face
-    const bob = Math.floor(t * 1.2) % 2;
-    r(c, 7, 27, 12, 10, C.skin);
-    r(c, 7, 25, 12, 4, C.hair);
-    r(c, 9, 22, 3, 3, C.hair);
-    r(c, 14, 22, 3, 3, C.hair);
-    r(c, 9, 31, 3, 1, C.hair);
-    r(c, 14, 31, 3, 1, C.hair);
-    r(c, 5, 29, 3, 6, C.cup);
-    r(c, 5, 29, 1, 6, C.cupDark);
-    // blanket
-    r(c, 16, 31 + bob, 34, 15 - bob, C.bed);
-    r(c, 16, 31 + bob, 34, 2, "#e05545");
-    r(c, 16, 44, 34, 2, "#9a2c20");
-    zs(c, t, 18, 22);
-    return;
+function codeBubble(c: Ctx, t: number) {
+  r(c, 2, 2, 25, 17, "#12162e");
+  r(c, 2, 2, 25, 2, C.green);
+  const rows: [number, number, string][] = [
+    [1, 7, "#ff6b9d"],
+    [4, 12, "#7ad7ff"],
+    [2, 14, "#ffc83d"],
+    [1, 6, "#35e08a"],
+  ];
+  const lines = Math.min(rows.length, Math.floor(t * 1.4) % (rows.length + 2));
+  for (let i = 0; i < lines; i++) r(c, 4 + rows[i][0], 6 + i * 3, rows[i][1], 1, rows[i][2]);
+  if (Math.floor(t * 3) % 2 === 0) {
+    const last = lines ? rows[lines - 1] : null;
+    r(c, 4 + (last ? last[0] + last[1] + 1 : 1), 6 + lines * 3, 1, 2, "#fff");
   }
+}
 
-  r(c, 0, 0, N, N, wall);
-  if (scene === "morning") {
-    r(c, 30, 3, 14, 14, sky);
-    r(c, 36 + 0, 6, 6, 6, C.sun);
-    c.globalAlpha = 0.5;
-    r(c, 34, 4, 10, 10, C.sun);
+function tickMark(c: Ctx, t: number) {
+  const k = Math.min(1, t * 1.6);
+  const pts: [number, number][] = [[6, 14], [8, 16], [10, 18], [12, 16], [14, 14], [16, 12], [18, 10], [20, 8]];
+  pts.slice(0, Math.ceil(pts.length * k)).forEach(([x, y]) => r(c, x, y, 3, 3, C.green));
+}
+
+function deskBase(c: Ctx) {
+  r(c, 0, 76, N, 4, C.desk);
+  r(c, 0, 76, N, 1, C.deskDark);
+}
+
+function laptopBack(c: Ctx, on: boolean) {
+  r(c, 20, 64, 40, 13, C.laptop);
+  r(c, 20, 64, 40, 1, C.laptopDark);
+  r(c, 37, 68, 6, 5, on ? C.green : C.laptopDark);
+  r(c, 17, 76, 46, 2, C.laptopDark);
+}
+
+function hand(c: Ctx, x: number, y: number) {
+  r(c, x, y, 5, 3, C.skin);
+  r(c, x, y + 3, 5, 1, C.skinShade);
+}
+
+function bowl(c: Ctx) {
+  r(c, 24, 72, 32, 5, C.plate);
+  r(c, 22, 70, 36, 3, C.plate);
+  r(c, 27, 68, 26, 3, C.food);
+  r(c, 32, 66, 7, 3, C.leaf);
+  r(c, 42, 67, 5, 2, "#f5d36a");
+}
+
+function draw(c: Ctx, scene: Scene, t: number, blink: boolean) {
+  c.clearRect(0, 0, N, N);
+  const night = scene === "sleep" || scene === "windDown";
+  const tick = Math.floor(t * 4) % 2;
+  const dy = scene === "music" ? tick : scene === "sleep" || scene === "nap" ? Math.floor(t * 0.9) % 2 : 0;
+
+  c.drawImage(sprite(), 0, dy);
+  const eyeMode = scene === "sleep" || scene === "nap" ? "closed" : scene === "windDown" ? "half" : blink || (scene === "morning" && tick) ? "closed" : "open";
+  c.save();
+  c.translate(0, dy);
+  eyes(c, eyeMode);
+  c.restore();
+
+  if (night) {
+    c.globalAlpha = scene === "sleep" ? 0.5 : 0.32;
+    r(c, 0, 0, N, N, "#060a2a");
     c.globalAlpha = 1;
   }
-  if (scene === "windDown") {
-    r(c, 30, 3, 14, 14, "#0d0f26");
-    r(c, 34, 6, 6, 6, C.moon);
-    r(c, 37, 6, 5, 5, "#0d0f26");
-    r(c, 43, 4, 1, 1, "#fff");
-    r(c, 31, 13, 1, 1, "#fff");
-  }
-  if (scene === "code") codeBubble(c, t, bubbleBg);
-  if (scene === "done") {
-    // a big green tick
-    const k = Math.min(1, t * 1.6);
-    c.fillStyle = C.green;
-    const pts: [number, number][] = [[36, 10], [38, 12], [40, 14], [42, 12], [44, 10], [46, 8]];
-    pts.slice(0, Math.ceil(pts.length * k)).forEach(([x, y]) => r(c, x, y, 3, 3, C.green));
-  }
-
-  const dy = scene === "music" ? tick : 0;
-  const face: Face = scene === "done" || scene === "coffee" || scene === "morning" ? "smile" : scene === "windDown" ? "closed" : "open";
-  head(c, 14 + dy, scene === "morning" && tick ? "closed" : face);
-  torso(c, 28 + dy);
 
   switch (scene) {
     case "laptop":
     case "code":
     case "done":
-      arm(c, 12, 33, 4, 4);
-      arm(c, 34, 33, 4, 4);
-      desk(c);
-      laptopBack(c, scene !== "done" ? tick === 0 : true);
-      if (scene === "laptop") {
-        // hands tapping
-        r(c, 16, 39 + tick, 3, 2, C.skin);
-        r(c, 31, 39 + (1 - tick), 3, 2, C.skin);
-      }
+      deskBase(c);
+      laptopBack(c, scene === "done" || tick === 0);
+      hand(c, 14, 70 + tick);
+      hand(c, 61, 70 + (1 - tick));
+      if (scene === "code") codeBubble(c, t);
+      if (scene === "done") tickMark(c, t);
       break;
     case "coffee": {
-      desk(c);
-      arm(c, 12, 33, 4, 6);
-      // right arm raises the mug to his mouth
+      deskBase(c);
       const sip = Math.floor(t * 0.7) % 2;
-      const my = sip ? 26 : 34;
-      arm(c, 34, my + 4, 4, 10 - (my - 26));
-      r(c, 31, my, 7, 7, C.mug);
-      r(c, 32, my + 1, 5, 2, C.coffee);
-      r(c, 38, my + 2, 2, 3, C.mug);
-      steam(c, t, 33, my - 1);
+      const my = sip ? 52 : 66;
+      r(c, 56, my, 10, 11, C.mug);
+      r(c, 57, my + 1, 8, 3, C.coffee);
+      r(c, 66, my + 3, 3, 5, C.mug);
+      hand(c, 52, my + 5);
+      steam(c, t, 58, my - 1);
       break;
     }
     case "meal": {
-      desk(c);
-      r(c, 14, 38, 22, 3, C.plate);
-      r(c, 17, 36, 16, 3, C.food);
-      r(c, 20, 34, 4, 2, "#5cb85c");
+      deskBase(c);
+      bowl(c);
       const up = Math.floor(t * 1.2) % 2;
-      arm(c, 34, up ? 26 : 33, 4, 6);
-      r(c, 36, up ? 24 : 31, 1, 4, "#cfd3dc");
-      r(c, 12, 34, 4, 4, C.hood);
+      const sy = up ? 54 : 64;
+      r(c, 47, sy, 1, 10, "#cfd3dc");
+      r(c, 45, sy - 2, 5, 3, up ? C.food : "#cfd3dc");
+      hand(c, 44, sy + 8);
       break;
     }
     case "music":
-      arm(c, 12, 34, 4, 4);
-      arm(c, 34, 34, 4, 4);
-      desk(c);
-      r(c, 21, 36, 8, 5, C.laptopDark);
+      deskBase(c);
+      r(c, 10, 62, 9, 15, "#1b1f3a");
+      r(c, 11, 63, 7, 12, tick ? "#7ad7ff" : "#35e08a");
+      hand(c, 6, 72);
       notes(c, t);
       break;
-    case "morning":
-      // arms stretched up
-      r(c, 12, 14 - tick, 3, 16 + tick, C.hood);
-      r(c, 35, 14 - tick, 3, 16 + tick, C.hood);
-      r(c, 12, 11 - tick, 3, 3, C.skin);
-      r(c, 35, 11 - tick, 3, 3, C.skin);
-      desk(c);
-      r(c, 8, 38, 6, 3, C.mug);
-      steam(c, t, 10, 38);
+    case "morning": {
+      deskBase(c);
+      r(c, 7, 6, 11, 11, C.sun);
+      for (const [x, y] of [[12, 1], [12, 19], [2, 11], [22, 11]]) r(c, x, y, 2, 3, C.sun);
+      r(c, 30, 66, 10, 11, C.mug);
+      r(c, 31, 67, 8, 3, C.coffee);
+      r(c, 40, 69, 3, 5, C.mug);
+      steam(c, t, 32, 65);
+      if (tick) r(c, 37, 57, 6, 3, "#5a1f1f");
       break;
+    }
     case "windDown":
-      desk(c);
-      arm(c, 12, 33, 4, 4);
-      arm(c, 34, 33, 4, 4);
-      r(c, 14, 33, 22, 8, "#f4ead2");
-      r(c, 24, 33, 2, 8, "#c4b48a");
-      r(c, 16, 35, 7, 1, "#9a8a66");
-      r(c, 28, 35, 7, 1, "#9a8a66");
-      r(c, 16, 38, 7, 1, "#9a8a66");
-      r(c, 28, 38, 7, 1, "#9a8a66");
+      deskBase(c);
+      moon(c);
+      r(c, 18, 66, 44, 11, C.page);
+      r(c, 39, 66, 2, 11, C.pageDark);
+      for (const x of [21, 44]) for (const y of [69, 72, 75]) r(c, x, y, 15, 1, C.ink);
+      hand(c, 12, 72);
+      hand(c, 63, 72);
+      break;
+    case "sleep":
+    case "nap":
+      if (scene === "sleep") moon(c);
+      r(c, 0, 66 + dy, N, 14, C.blanket);
+      r(c, 0, 66 + dy, N, 2, C.blanketLight);
+      r(c, 0, 76 + dy, N, 4, "#9a2c20");
+      zs(c, t, 60, 44);
       break;
   }
 }
@@ -344,10 +312,12 @@ export function CharacterStory({ size = 100 }: { size?: number }) {
     const el = canvas.current;
     if (!el) return;
     const ctx = el.getContext("2d")!;
-    el.width = el.height = N;
+    el.width = el.height = N * SCALE;
     ctx.imageSmoothingEnabled = false;
+    const off = document.createElement("canvas");
+    off.width = off.height = N;
+    const octx = off.getContext("2d")!;
 
-    const isDark = () => document.documentElement.classList.contains("dark");
     let started = performance.now();
     let introDone = reduce;
     let raf = 0;
@@ -381,7 +351,9 @@ export function CharacterStory({ size = 100 }: { size?: number }) {
           scene = found ?? live();
           if (found) setStatus(null);
         } else scene = live();
-        draw(ctx, scene, st, isDark());
+        draw(octx, scene, st, Math.floor(now / 1000) % 4 === 3 && now % 1000 < 160);
+        ctx.clearRect(0, 0, el.width, el.height);
+        ctx.drawImage(off, 0, 0, el.width, el.height);
       }
       if (!reduce) raf = requestAnimationFrame(frame);
     };
