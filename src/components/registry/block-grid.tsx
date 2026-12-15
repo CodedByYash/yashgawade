@@ -14,11 +14,9 @@ export type BlockCardData = {
   description: string;
   category: string;
   placeholder: PlaceholderKind;
-  preview: React.ReactNode;
 };
 
 function Card({ item, index, href }: { item: BlockCardData; index: number; href: string }) {
-  const [live, setLive] = useState(false);
   const reduce = useReducedMotion();
   return (
     <motion.li
@@ -27,22 +25,17 @@ function Card({ item, index, href }: { item: BlockCardData; index: number; href:
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.97 }}
       transition={{ duration: 0.35, ease, delay: Math.min(index, 6) * 0.04 }}
-      onHoverStart={() => setLive(true)}
-      onFocus={() => setLive(true)}
-      className="group relative flex min-w-0 flex-col border-b border-dashed border-line sm:odd:border-r"
+      className="group relative flex min-w-0 flex-col border border-dashed border-line bg-background transition-colors duration-300 hover:border-foreground/40"
     >
-      {/* The thumbnail: a wireframe first, the live block (scaled down) once it is hovered or focused. */}
-      <div className="relative aspect-[16/10] overflow-hidden bg-[radial-gradient(var(--chip-line)_1px,transparent_1px)] [background-size:14px_14px] transition-colors duration-300 group-hover:bg-chip/50">
-        <div className="absolute inset-0 p-3 transition-[opacity,transform] duration-500 group-hover:scale-[1.03] group-hover:opacity-0">
+      <div className="relative aspect-[16/10] overflow-hidden transition-colors duration-300 group-hover:bg-chip/30">
+        {/* Dots fade out from the middle so the wireframe sits on a soft vignette. */}
+        <div
+          aria-hidden
+          className="absolute inset-0 [background-image:radial-gradient(var(--chip-line)_1px,transparent_1px)] [background-size:14px_14px] [mask-image:radial-gradient(ellipse_at_center,#000_10%,transparent_75%)]"
+        />
+        <div className="absolute inset-0 flex items-center justify-center p-4 transition-transform duration-500 group-hover:scale-[1.04]">
           <BlockPlaceholder kind={item.placeholder} />
         </div>
-        {live && (
-          <div className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100">
-            <div inert className="pointer-events-none w-[250%] origin-top-left scale-[0.4]">
-              {item.preview}
-            </div>
-          </div>
-        )}
         <span className="absolute left-3 top-3 border border-dashed border-chip-line bg-background px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-label">
           {item.category}
         </span>
@@ -87,7 +80,7 @@ export function BlockGrid({ base, items }: { base: string; items: BlockCardData[
           </button>
         ))}
       </div>
-      <ul className="-mb-px grid sm:grid-cols-2">
+      <ul className="grid gap-4 p-4 sm:grid-cols-2">
         <AnimatePresence mode="popLayout" initial={false}>
           {shown.map((item, i) => (
             <Card key={item.slug} item={item} index={i} href={`${base}/${item.slug}`} />

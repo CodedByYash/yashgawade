@@ -10,9 +10,9 @@ export const blockMeta: Record<string, BlockMeta> = {
   "experience-section": { category: "Sections", placeholder: "timeline" },
   "education-section": { category: "Sections", placeholder: "timeline" },
   "projects-section": { category: "Sections", placeholder: "projects" },
-  "departure-board": { category: "Animated", placeholder: "board" },
+  "pixel-board": { category: "Animated", placeholder: "board" },
   "logo-cloud": { category: "Animated", placeholder: "logos" },
-  "temple-landscape-ink": { category: "Animated", placeholder: "landscape" },
-  "temple-landscape-color": { category: "Animated", placeholder: "landscape" },
+  "engraved-scene-ink": { category: "Animated", placeholder: "landscape" },
+  "engraved-scene-colour": { category: "Animated", placeholder: "landscape" },
   footer: { category: "Sections", placeholder: "footer" },
 };
