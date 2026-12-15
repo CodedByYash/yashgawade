@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
+import { DottedGlow } from "@/components/dotted-glow";
 import { Icon } from "@/components/icon";
 import { ease } from "@/lib/motion";
 
@@ -30,9 +31,12 @@ export function ComponentCard({
       initial="rest"
       whileHover={reduce ? undefined : "hover"}
       animate="rest"
-      className="group relative flex min-w-0 flex-col border-b border-dashed border-line transition-colors duration-300 hover:bg-chip/40 sm:odd:border-r"
+      className="group relative flex min-w-0 flex-col border border-dashed border-line bg-background transition-colors duration-300 hover:border-foreground/40 hover:bg-chip/30"
     >
-      <div className="relative flex min-h-48 flex-1 items-center justify-center overflow-hidden p-8 [background-image:radial-gradient(var(--chip-line)_1px,transparent_1px)] [background-size:16px_16px]">
+      <div className="relative flex min-h-48 flex-1 items-center justify-center overflow-hidden p-8">
+        <DottedGlow
+          className="pointer-events-none absolute inset-0 size-full text-foreground/70 [mask-image:radial-gradient(ellipse_at_center,transparent_22%,#000_85%)]"
+        />
         {corners.map((c) => (
           <motion.span
             key={c}
