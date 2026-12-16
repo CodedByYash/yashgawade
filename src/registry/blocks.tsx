@@ -2,6 +2,8 @@ import { ContactDetails } from "@/components/blocks/contact-details";
 import { DepartureBoard } from "@/components/blocks/departure-board";
 import { EducationSection } from "@/components/blocks/education-section";
 import { ExperienceSection } from "@/components/blocks/experience-section";
+import { BettaTank } from "@/components/blocks/betta";
+import { TempleDots, WaterfallDots } from "@/components/blocks/dot-scenes";
 import { LogoCloudShowcase } from "@/components/blocks/logo-cloud";
 import { TempleLandscape } from "@/components/blocks/temple-landscape";
 import { Intro } from "@/components/blocks/intro";
@@ -93,6 +95,27 @@ export const blockItems: RegistryItem[] = [
     description: "The same landscape in woodblock colours: green forest, vermilion torii, pink blossom and a blue river.",
     files: ["src/components/blocks/temple-landscape.tsx"],
     preview: <TempleLandscape palette="color" />,
+  },
+  {
+    slug: "glowing-betta",
+    name: "Glowing betta",
+    description: "A halfmoon betta in glowing dots, sampled from real footage. Its fins ripple, it drifts, and it dissolves from blue to gold to red.",
+    files: ["src/components/blocks/betta.tsx", "src/components/blocks/betta-frames.ts", "src/components/blocks/dot-matrix.tsx"],
+    preview: <BettaTank />,
+  },
+  {
+    slug: "dot-temple",
+    name: "Dot-matrix temple",
+    description: "A front-view pagoda hall that ignites from the top down: a warm sweep of light turns each row of dots to its real colour.",
+    files: ["src/components/blocks/dot-scenes.tsx", "src/components/blocks/dot-matrix.tsx"],
+    preview: <TempleDots />,
+  },
+  {
+    slug: "dot-waterfall",
+    name: "Dot-matrix waterfall",
+    description: "A gorge with two waterfalls, red pavilions and cherry blossom. The scene lights up from the top and the water keeps falling.",
+    files: ["src/components/blocks/dot-scenes.tsx", "src/components/blocks/dot-matrix.tsx"],
+    preview: <WaterfallDots />,
   },
   {
     slug: "footer",

@@ -32,14 +32,15 @@ export function NavLinks() {
                 )}
               >
                 {item.label}
-                {active ? (
-                  <motion.span
-                    layoutId="nav-underline"
-                    aria-hidden
-                    className="absolute inset-x-0 bottom-2 h-px bg-nav-active"
-                    transition={{ duration: duration.slow, ease }}
-                  />
-                ) : (
+                {/* The current-page line grows from the left; no shared layout animation, so scroll position can't throw it off. */}
+                <motion.span
+                  aria-hidden
+                  className="absolute inset-x-0 bottom-2 h-px origin-left bg-nav-active"
+                  initial={false}
+                  animate={{ scaleX: active ? 1 : 0, opacity: active ? 1 : 0 }}
+                  transition={{ duration: duration.slow, ease }}
+                />
+                {!active && (
                   <motion.span
                     aria-hidden
                     className="absolute inset-x-0 bottom-2 h-px origin-left bg-nav-active"
