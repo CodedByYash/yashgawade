@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/icon";
@@ -20,10 +20,8 @@ function Card({ item, index, href }: { item: BlockCardData; index: number; href:
   const reduce = useReducedMotion();
   return (
     <motion.li
-      layout={!reduce}
       initial={reduce ? false : { opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.97 }}
       transition={{ duration: 0.35, ease, delay: Math.min(index, 6) * 0.04 }}
       className="group relative flex min-w-0 flex-col border border-dashed border-line bg-background transition-colors duration-300 hover:border-foreground/40"
     >
@@ -81,11 +79,9 @@ export function BlockGrid({ base, items }: { base: string; items: BlockCardData[
         ))}
       </div>
       <ul className="grid gap-4 p-4 sm:grid-cols-2">
-        <AnimatePresence mode="popLayout" initial={false}>
-          {shown.map((item, i) => (
-            <Card key={item.slug} item={item} index={i} href={`${base}/${item.slug}`} />
-          ))}
-        </AnimatePresence>
+        {shown.map((item, i) => (
+          <Card key={`${active}-${item.slug}`} item={item} index={i} href={`${base}/${item.slug}`} />
+        ))}
       </ul>
     </>
   );
