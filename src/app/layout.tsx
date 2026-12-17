@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/geist-mono";
 import "@fontsource-variable/caveat";
@@ -20,6 +21,11 @@ export const metadata: Metadata = {
   },
   description:
     "I design and build thoughtful digital experiences. Frontend and full-stack developer based in Pune, India.",
+  keywords: ["Yash Gawade", "frontend developer", "full-stack developer", "design engineer", "React", "Next.js", "portfolio", "Pune"],
+  authors: [{ name: "Yash Gawade", url: site.url }],
+  alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
+  openGraph: { type: "website", siteName: "Yash Gawade", locale: "en_IN" },
+  twitter: { card: "summary_large_image", creator: "@Y_ash_tweets" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -30,13 +36,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="relative flex min-h-dvh flex-col bg-background text-foreground">
         {/* A thin light runs down the dashed rails now and then. */}
+        <a
+          href="#main"
+          className="sr-only z-50 bg-background px-4 py-2 font-mono text-xs focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:border focus:border-dashed focus:border-foreground"
+        >
+          Skip to content
+        </a>
         <RailPulse />
         <SmoothScroll />
         <MotionProvider>
           <SiteHeader />
-          <div className="flex-1">{children}</div>
+          <div id="main" className="flex-1">{children}</div>
           <SiteFooter />
         </MotionProvider>
+        <Analytics />
       </body>
     </html>
   );

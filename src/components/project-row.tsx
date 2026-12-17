@@ -3,6 +3,7 @@
 import { Icon } from "@/components/icon";
 import { Glint, Item, Letters, Reveal, Stagger } from "@/components/motion";
 import { Collapse, UnfoldIcon, useDisclosure } from "@/components/disclosure";
+import Link from "next/link";
 import { ExpandableTags } from "@/components/tag-list";
 import type { Project } from "@/data/projects";
 
@@ -93,6 +94,15 @@ export function ProjectRow({ project }: { project: Project }) {
                   ))}
                 </Stagger>
               )}
+              <Reveal as="div" kind="fade">
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="inline-flex items-center gap-1 font-mono text-xs font-medium text-nav-muted transition-colors hover:text-foreground"
+                >
+                  Read the case study
+                  <Icon name="hugeicons:arrow-right-01" size={14} />
+                </Link>
+              </Reveal>
               {project.tags && (
                 <ExpandableTags items={project.tags} limit={10} offset={(project.points?.length ?? 0) + 1} />
               )}

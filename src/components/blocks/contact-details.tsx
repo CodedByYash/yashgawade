@@ -2,6 +2,7 @@ import { IconBox } from "@/components/chips";
 import { CopyPhone, LiveClock } from "@/components/live";
 import { Item, Stagger } from "@/components/motion";
 import { Band } from "@/components/panel";
+import { OpenToWork } from "@/components/open-to-work";
 import { ResumeButton } from "@/components/resume-button";
 import { SocialButtons } from "@/components/social-links";
 import { profile, socials } from "@/data/profile";
@@ -16,6 +17,7 @@ export function ContactDetails() {
         <div className="flex flex-wrap items-center gap-4">
           <SocialButtons items={socials} />
           <ResumeButton />
+          <OpenToWork />
         </div>
       </Band>
 

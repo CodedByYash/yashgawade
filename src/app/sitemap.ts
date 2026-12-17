@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/data/site";
+import { caseStudies } from "@/data/case-studies";
 import { getPosts, getTags } from "@/lib/blogs";
 import { blockItems } from "@/registry/blocks";
 import { componentItems } from "@/registry/components";
@@ -12,6 +13,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: at("/components") },
     { url: at("/blocks") },
     { url: at("/blogs") },
+    { url: at("/projects") },
+    { url: at("/resume") },
+    ...caseStudies.map((c) => ({ url: at(`/projects/${c.slug}`) })),
     ...componentItems.map((item) => ({ url: at(`/components/${item.slug}`) })),
     ...blockItems.map((item) => ({ url: at(`/blocks/${item.slug}`) })),
     ...posts.map(({ slug, meta }) => ({ url: at(`/blogs/${slug}`), lastModified: meta.date })),

@@ -1,5 +1,7 @@
 export type Project = {
   name: string;
+  /** URL slug of the case study at /projects/[slug]. */
+  slug: string;
   start: string; // dd/mm/yyyy — shown with an ∞ because they are ongoing
   /** Live site. */
   href?: string;
@@ -16,6 +18,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: "Inventory Management",
+    slug: "stockpilot",
     start: "01/09/2026",
     href: "https://stock-pilot-uyly.vercel.app/dashboard",
     api: "https://stock-pilot-two-alpha.vercel.app/",
@@ -42,6 +45,7 @@ export const projects: Project[] = [
   },
   {
     name: "Inventory MCP Server",
+    slug: "stockpilot-mcp",
     start: "01/10/2026",
     href: "https://stockpilot-mcp-server.vercel.app/",
     github: "https://github.com/CodedByYash/Inventory-management-mcp",
@@ -56,6 +60,7 @@ export const projects: Project[] = [
   },
   {
     name: "Community App",
+    slug: "community-app",
     start: "01/10/2026",
     href: "https://team-chat-tutorial-o8d7.onrender.com",
     github: "https://github.com/CodedByYash/team-chat-tutorial",
@@ -81,6 +86,7 @@ export const projects: Project[] = [
   },
   {
     name: "Taskito",
+    slug: "taskito",
     start: "01/12/2026",
     href: "https://todo-app-v2-0-one.vercel.app",
     github: "https://github.com/CodedByYash/todo-app-v2.0",
@@ -93,6 +99,7 @@ export const projects: Project[] = [
   },
   {
     name: "Portfolio Website",
+    slug: "portfolio",
     start: "15/10/2026",
     href: "https://yashgawade-com.vercel.app",
     github: "https://github.com/CodedByYash/yashgawade.com",

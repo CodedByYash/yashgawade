@@ -11,6 +11,8 @@ const pageDescriptions: Record<string, string> = {
   "/components": "Small building blocks, with live previews and source code",
   "/blocks": "Whole page sections made from those components",
   "/blogs": "Notes on frontend, full-stack and AI",
+  "/projects": "Case studies: problem, approach and outcome",
+  "/resume": "Download my resume for frontend, full-stack or design engineer roles",
 };
 
 /** "https://github.com/x/y" -> "github.com/x/y" */
@@ -38,7 +40,7 @@ export async function getSearchGroups(): Promise<SearchGroup[]> {
           hint: "Page",
           action: { type: "route", href: "/" },
         },
-        ...nav.map((page) => ({
+        ...[...nav, { label: "Projects", href: "/projects" }, { label: "Resume", href: "/resume" }].map((page) => ({
           id: `page:${page.href}`,
           label: page.label,
           description: pageDescriptions[page.href],
@@ -114,10 +116,8 @@ export async function getSearchGroups(): Promise<SearchGroup[]> {
         description: project.tagline ?? "Details coming soon",
         icon: "hugeicons:boxes" as const,
         keywords: project.tags,
-        hint: project.href ? "Live ↗" : "Section",
-        action: project.href
-          ? { type: "external" as const, href: project.href }
-          : { type: "route" as const, href: "/#projects" },
+        hint: "Case study",
+        action: { type: "route" as const, href: `/projects/${project.slug}` },
       })),
     },
     {
