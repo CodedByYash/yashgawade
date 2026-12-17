@@ -19,6 +19,7 @@ export const projects: Project[] = [
     start: "01/09/2026",
     href: "https://stock-pilot-uyly.vercel.app/dashboard",
     api: "https://stock-pilot-two-alpha.vercel.app/",
+    github: "https://github.com/CodedByYash/StockPilot",
     defaultOpen: true,
     tagline:
       "Fast, Clean, Real-Time Inventory Tracking With Velocity-Based Reorder Intelligence Without Enterprise Complexity Or Pricing.",

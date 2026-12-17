@@ -16,7 +16,7 @@ const wanted = {
     "sun-01", "computer",
     // Blog
     "information-circle", "idea-01", "alert-02", "command-line", "rss", "clock-01",
-    "arrow-down-01", "arrow-right-02", "repeat", "table-of-contents", "git-fork", "star",
+    "download-04", "quote-down", "arrow-down-01", "arrow-right-02", "repeat", "table-of-contents", "git-fork", "star",
   ],
   "akar-icons": [
     "nextjs-fill", "postgresql-fill", "github-fill", "vercel-fill", "linkedin-box-fill",

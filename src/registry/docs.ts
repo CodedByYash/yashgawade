@@ -229,4 +229,124 @@ import { Compare } from "@/components/blog/parts";
       { name: "summary", type: "string", description: "Details: the clickable heading." },
     ],
   },
+
+  // ---- blocks ----
+  "profile-header": {
+    dependencies: ["@iconify/react", "motion"],
+    usage: `import { ProfileHeader } from "@/components/blocks/profile-header";
+
+<ProfileHeader />`,
+    props: [{ name: "headingAs", type: '"h1" | "h2"', default: '"h1"', description: "Heading level for the name. Use h2 when the block sits inside another page." }],
+    notes: ["Name, tagline and photo come from src/data/profile.ts, so edit that file instead of the component.", "Put your own photo at public/avatar.png."],
+  },
+  "contact-details": {
+    dependencies: ["@iconify/react", "motion"],
+    usage: `import { ContactDetails } from "@/components/blocks/contact-details";
+
+<ContactDetails />`,
+    notes: ["Reads socials, role, location, email and time zone from src/data/profile.ts.", "The phone number is never in the page: the copy button fetches it from /api/phone when clicked, so copy that route too (or remove the phone row)."],
+  },
+  intro: {
+    dependencies: ["motion"],
+    usage: `import { Intro } from "@/components/blocks/intro";
+
+<Intro />`,
+    notes: ["The greeting follows the visitor's clock; the bullets come from profile.intro."],
+  },
+  "stack-section": {
+    dependencies: ["@iconify/react", "motion"],
+    usage: `import { StackSection } from "@/components/blocks/stack-section";
+
+<StackSection />`,
+    notes: ["Groups and items live in src/data/stack.ts. Each item has a name, an Iconify icon and a link to its official site."],
+  },
+  "experience-section": {
+    dependencies: ["@iconify/react", "motion"],
+    usage: `import { ExperienceSection } from "@/components/blocks/experience-section";
+
+<ExperienceSection />`,
+    notes: ["Entries live in src/data/experience.ts: role, company, dates, bullets and tags.", "Long lists show the first few with a Show all toggle."],
+  },
+  "education-section": {
+    dependencies: ["@iconify/react", "motion"],
+    usage: `import { EducationSection } from "@/components/blocks/education-section";
+
+<EducationSection />`,
+    notes: ["Entries live in src/data/education.ts."],
+  },
+  "projects-section": {
+    dependencies: ["@iconify/react", "motion"],
+    usage: `import { ProjectsSection } from "@/components/blocks/projects-section";
+
+<ProjectsSection />`,
+    notes: ["Projects live in src/data/projects.ts. Each can have a live link, an API link and a GitHub link, and the icons appear only for the links you set.", "Set defaultOpen: true on the one project that should start expanded."],
+  },
+  "pixel-board": {
+    usage: `import { DepartureBoard } from "@/components/blocks/departure-board";
+
+<DepartureBoard interval={4.5} />`,
+    props: [
+      { name: "sets", type: "Row[][]", description: "Pages of rows to cycle through; each row is a string drawn in a 5x7 dot font." },
+      { name: "interval", type: "number", default: "4.5", description: "Seconds each page stays up before the rows scramble to the next." },
+    ],
+    notes: ["It draws on one canvas, so it stays light. Reduced motion shows the first page and stops."],
+  },
+  "logo-cloud": {
+    dependencies: ["motion", "@iconify/react"],
+    usage: `import { LogoCloud, LogoMarquee, LogoReveal, LogoSwap, LogoFlip } from "@/components/blocks/logo-cloud";
+
+<LogoCloud />      {/* two drifting rows */}
+<LogoMarquee />    {/* one row */}
+<LogoReveal />     {/* bottom-to-top reveal, 0.1s apart */}`,
+    notes: ["Logos come from src/data/stack.ts.", "The marquees ease to a stop on hover or focus and pick up again when the pointer leaves."],
+  },
+  "engraved-scene-ink": {
+    dependencies: ["motion"],
+    usage: `import { TempleLandscape } from "@/components/blocks/temple-landscape";
+
+<TempleLandscape palette="ink" />`,
+    props: [
+      { name: "palette", type: '"ink" | "color"', default: '"ink"', description: "One indigo ink on paper, or woodblock colours." },
+      { name: "animated", type: "boolean", default: "true", description: "Turn off the reveal, boats, birds and petals." },
+    ],
+    notes: ["It is pure SVG and follows light and dark mode through light-dark() colour variables."],
+  },
+  "engraved-scene-colour": {
+    dependencies: ["motion"],
+    usage: `import { TempleLandscape } from "@/components/blocks/temple-landscape";
+
+<TempleLandscape palette="color" />`,
+    props: [
+      { name: "palette", type: '"ink" | "color"', default: '"ink"', description: "Pick color for the woodblock palette." },
+      { name: "animated", type: "boolean", default: "true", description: "Turn off the reveal, boats, birds and petals." },
+    ],
+  },
+  "glowing-betta": {
+    dependencies: ["motion"],
+    usage: `import { BettaTank } from "@/components/blocks/betta";
+
+<BettaTank />`,
+    notes: ["betta-frames.ts holds the sampled dot frames; dot-matrix.tsx is the canvas that draws them, and you can reuse it for any picture.", "Click the canvas to replay the reveal; the swatches switch fish."],
+  },
+  "dot-temple": {
+    dependencies: ["motion"],
+    usage: `import { TempleDots } from "@/components/blocks/dot-scenes";
+
+<TempleDots />`,
+    notes: ["The picture is painted on a 64x64 canvas in code, then drawn as dots by DotMatrix.", "Click it to replay the top-down reveal."],
+  },
+  "dot-waterfall": {
+    dependencies: ["motion"],
+    usage: `import { WaterfallDots } from "@/components/blocks/dot-scenes";
+
+<WaterfallDots />`,
+    notes: ["The waterfalls are redrawn every frame, so the water keeps falling after the reveal."],
+  },
+  footer: {
+    dependencies: ["motion", "@iconify/react"],
+    usage: `import { SiteFooter } from "@/components/site-footer";
+
+<SiteFooter />`,
+    notes: ["Links, stack versions and credits come from src/data/site.ts and src/data/profile.ts."],
+  },
 };

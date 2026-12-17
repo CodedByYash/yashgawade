@@ -2,6 +2,7 @@ import { IconBox } from "@/components/chips";
 import { CopyPhone, LiveClock } from "@/components/live";
 import { Item, Stagger } from "@/components/motion";
 import { Band } from "@/components/panel";
+import { ResumeButton } from "@/components/resume-button";
 import { SocialButtons } from "@/components/social-links";
 import { profile, socials } from "@/data/profile";
 
@@ -12,7 +13,10 @@ export function ContactDetails() {
   return (
     <>
       <Band id="contact" edge="bottom" columnClassName="px-[17px] py-4">
-        <SocialButtons items={socials} />
+        <div className="flex flex-wrap items-center gap-4">
+          <SocialButtons items={socials} />
+          <ResumeButton />
+        </div>
       </Band>
 
       <Band edge="none" columnClassName="grid sm:grid-cols-2">

@@ -29,7 +29,7 @@ function Card({ item, index, href }: { item: BlockCardData; index: number; href:
         {/* Dots fade out from the middle so the wireframe sits on a soft vignette. */}
         <div
           aria-hidden
-          className="absolute inset-0 [background-image:radial-gradient(var(--chip-line)_1px,transparent_1px)] [background-size:14px_14px] [mask-image:radial-gradient(ellipse_at_center,#000_10%,transparent_75%)]"
+          className="absolute inset-0 [background-image:radial-gradient(var(--chip-line)_1px,transparent_1px)] [background-size:14px_14px] [mask-image:radial-gradient(ellipse_at_center,transparent_18%,#000_88%)]"
         />
         <div className="absolute inset-0 flex items-center justify-center p-4 transition-transform duration-500 group-hover:scale-[1.04]">
           <BlockPlaceholder kind={item.placeholder} />
