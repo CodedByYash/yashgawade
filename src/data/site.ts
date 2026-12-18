@@ -7,7 +7,7 @@ export const site = {
   craftedByHref: "https://yashgawade-com.vercel.app",
   date: "03-10-2026",
   deployedOn: "Vercel",
-  sourceHref: "https://github.com/CodedByYash/yashgawade.com",
+  sourceHref: "https://github.com/CodedByYash/yashgawade",
   stack: versions.map((p) => `${p.name}@${p.version}`),
   inspiredBy: [
     { name: "Chanh Dai", href: "https://chanhdai.com" },

@@ -102,7 +102,7 @@ export const projects: Project[] = [
     slug: "portfolio",
     start: "15/10/2026",
     href: "https://yashgawade-com.vercel.app",
-    github: "https://github.com/CodedByYash/yashgawade.com",
+    github: "https://github.com/CodedByYash/yashgawade",
     tagline: "This Site: A Portfolio With A Blog, Components And Blocks",
     points: [
       "Built it with Next.js, React and Tailwind, with a registry of reusable components and page blocks that show their own source code.",

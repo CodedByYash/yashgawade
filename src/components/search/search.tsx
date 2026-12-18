@@ -58,7 +58,7 @@ export function Search({ groups }: { groups: SearchGroup[] }) {
         }}
         onPointerEnter={() => void loadMenu()}
         onFocus={() => void loadMenu()}
-        aria-label="Search"
+        aria-label={`Search (${apple ? "⌘K" : "Ctrl+K"})`}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-keyshortcuts="Control+K Meta+K"

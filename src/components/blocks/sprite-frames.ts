@@ -1,0 +1,65 @@
+/** 12×15 pixel sprite frames. h hair, s skin, e eye, g headphones, n hoodie, p trousers, b shoes, - closed eye. */
+export const palette: Record<string, string> = {
+  h: "#16181d",
+  s: "#f1c27d",
+  e: "#16181d",
+  "-": "#16181d",
+  g: "#3ddc84",
+  n: "#243b6b",
+  p: "#2a2f3a",
+  b: "#e8e8e8",
+};
+
+export const frames = {
+  stepA: [
+  "...hhhhhh...",
+  "..hhhhhhhh..",
+  ".ghhhhhhhhg.",
+  ".gshhhhhhsg.",
+  ".gsessssesg.",
+  "...ssssss...",
+  "..nnnnnnnn..",
+  ".snnnnnnnns.",
+  ".snnnnnnnns.",
+  ".snnnnnnnns.",
+  "..nnnnnnnn..",
+  "..pppppppp..",
+  "..ppp..ppp..",
+  "..ppp..ppp..",
+  ".bbbb..bbbb."
+],
+  stepB: [
+  "...hhhhhh...",
+  "..hhhhhhhh..",
+  ".ghhhhhhhhg.",
+  ".gshhhhhhsg.",
+  ".gsessssesg.",
+  "...ssssss...",
+  "..nnnnnnnn..",
+  ".snnnnnnnns.",
+  ".snnnnnnnns.",
+  ".snnnnnnnns.",
+  "..nnnnnnnn..",
+  "..pppppppp..",
+  "...pppppp...",
+  "...pppppp...",
+  "...bbbbbb..."
+],
+  sleep: [
+  "...hhhhhh...",
+  "..hhhhhhhh..",
+  ".ghhhhhhhhg.",
+  ".gshhhhhhsg.",
+  ".gs-ssss-sg.",
+  "...ssssss...",
+  "..nnnnnnnn..",
+  ".snnnnnnnns.",
+  ".snnnnnnnns.",
+  ".snnnnnnnns.",
+  "..nnnnnnnn..",
+  "..pppppppp..",
+  "...pppppp...",
+  "...pppppp...",
+  "...bbbbbb..."
+],
+} as const;
