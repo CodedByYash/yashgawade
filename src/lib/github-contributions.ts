@@ -1,16 +1,18 @@
+import { cacheLife } from "next/cache";
+
 export type Day = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 };
 export type Contributions = { total: number; days: Day[] };
 
 const USER = "CodedByYash";
 
-/** Last year of contributions, cached for six hours. Returns null when GitHub can't be reached. */
+/** Last year of contributions, cached for a few hours. Returns null when GitHub can't be reached. */
 export async function getContributions(): Promise<Contributions | null> {
+  "use cache";
+  cacheLife("hours");
   if (process.env.CONTRIB_FIXTURE === "1") return fixture();
   try {
     // Public JSON mirror of the profile graph (same numbers GitHub shows).
-    const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${USER}?y=last`, {
-      next: { revalidate: 21_600 },
-    });
+    const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${USER}?y=last`);
     if (res.ok) {
       const data = (await res.json()) as { total?: Record<string, number>; contributions: Day[] };
       const days = data.contributions;
@@ -21,7 +23,7 @@ export async function getContributions(): Promise<Contributions | null> {
   } catch {}
   try {
     // Fallback: the HTML fragment GitHub itself uses on the profile page.
-    const res = await fetch(`https://github.com/users/${USER}/contributions`, { next: { revalidate: 21_600 } });
+    const res = await fetch(`https://github.com/users/${USER}/contributions`);
     if (!res.ok) return null;
     const html = await res.text();
     const cells = [...html.matchAll(/<td[^>]*data-date="([\d-]+)"[^>]*data-level="(\d)"[^>]*>/g)];

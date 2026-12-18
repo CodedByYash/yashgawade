@@ -101,10 +101,10 @@
   --color-kbd: var(--kbd);
   --color-kbd-text: var(--kbd-text);
 
-  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, monospace;
-  --font-hand: "Caveat Variable", cursive;
-  --font-nav: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--f-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--f-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-hand: var(--f-caveat), cursive;
+  --font-nav: var(--f-inter), ui-sans-serif, system-ui, sans-serif;
 
   /* 780px content column from the 1440px frame */
   --container-column: 780px;

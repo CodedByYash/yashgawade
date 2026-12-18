@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
-import "@fontsource-variable/manrope";
-import "@fontsource-variable/geist-mono";
-import "@fontsource-variable/caveat";
-import "@fontsource-variable/inter";
 import "./globals.css";
 import { MotionProvider } from "@/components/motion-provider";
 import { RailPulse } from "@/components/motion";
@@ -12,6 +9,12 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { site } from "@/data/site";
 import { themeScript } from "@/lib/theme";
+
+const manrope = localFont({ src: "./fonts/manrope-latin-wght-normal.woff2", variable: "--f-manrope", display: "swap", weight: "200 800", adjustFontFallback: "Arial" });
+const geistMono = localFont({ src: "./fonts/geist-mono-latin-wght-normal.woff2", variable: "--f-mono", display: "swap", weight: "100 900", adjustFontFallback: false });
+const inter = localFont({ src: "./fonts/inter-latin-wght-normal.woff2", variable: "--f-inter", display: "swap", weight: "100 900", adjustFontFallback: "Arial" });
+// Only the quote uses the handwriting font, so it is not preloaded.
+const caveat = localFont({ src: "./fonts/caveat-latin-wght-normal.woff2", variable: "--f-caveat", display: "swap", weight: "400 700", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -30,7 +33,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${manrope.variable} ${geistMono.variable} ${inter.variable} ${caveat.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
