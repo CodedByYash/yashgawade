@@ -2,10 +2,15 @@ import { IconBox } from "@/components/chips";
 import { CopyPhone, LiveClock } from "@/components/live";
 import { Item, Stagger } from "@/components/motion";
 import { Band } from "@/components/panel";
-import { OpenToWork } from "@/components/open-to-work";
-import { ResumeButton } from "@/components/resume-button";
 import { SocialButtons } from "@/components/social-links";
-import { profile, socials } from "@/data/profile";
+import { profile, socials, type SocialLink } from "@/data/profile";
+
+// Resume opens the /resume page; the last box is a status badge, not a link.
+const contactItems: SocialLink[] = [
+  ...socials,
+  { label: "Resume", href: "/resume", icon: "hugeicons:file-01", internal: true },
+  { label: "Open to work", href: "#", icon: "hugeicons:briefcase-01", status: true },
+];
 
 const detailText = "font-mono text-sm font-medium leading-[18px]";
 
@@ -14,11 +19,7 @@ export function ContactDetails() {
   return (
     <>
       <Band id="contact" edge="bottom" columnClassName="px-[17px] py-4">
-        <div className="flex flex-wrap items-center gap-4">
-          <SocialButtons items={socials} />
-          <ResumeButton />
-          <OpenToWork />
-        </div>
+        <SocialButtons items={contactItems} />
       </Band>
 
       <Band edge="none" columnClassName="grid sm:grid-cols-2">

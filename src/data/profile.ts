@@ -26,7 +26,15 @@ export const profile = {
   ],
 } as const;
 
-export type SocialLink = { label: string; href: string; icon: IconName };
+export type SocialLink = {
+  label: string;
+  href: string;
+  icon: IconName;
+  /** Link to a page on this site: opens in the same tab. */
+  internal?: boolean;
+  /** Not a link: a small status badge drawn in the same box (e.g. "Open to work"). */
+  status?: boolean;
+};
 
 export const socials: SocialLink[] = [
   { label: "X (Twitter)", href: "https://x.com/Y_ash_tweets", icon: "hugeicons:new-twitter" },

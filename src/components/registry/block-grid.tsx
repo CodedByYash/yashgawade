@@ -86,3 +86,14 @@ export function BlockGrid({ base, items }: { base: string; items: BlockCardData[
     </>
   );
 }
+
+/** Just the cards, without the filter chips, for the home page. */
+export function BlockCards({ base, items }: { base: string; items: BlockCardData[] }) {
+  return (
+    <ul className="grid gap-4 p-4 sm:grid-cols-2">
+      {items.map((item, i) => (
+        <Card key={item.slug} item={item} index={i} href={`${base}/${item.slug}`} />
+      ))}
+    </ul>
+  );
+}

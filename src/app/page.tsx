@@ -7,9 +7,12 @@ import { ProfileHeader } from "@/components/blocks/profile-header";
 import { ProjectsSection } from "@/components/blocks/projects-section";
 import { Quote } from "@/components/blocks/quote";
 import { StackSection } from "@/components/blocks/stack-section";
+import { ComponentsTable } from "@/components/blocks/components-table";
+import { FeaturedBlocks } from "@/components/blocks/featured-blocks";
+import { LatestBlogs } from "@/components/blocks/latest-blogs";
 import { Divider } from "@/components/panel";
 
-export default function Home() {
+export default async function Home() {
   return (
     <main>
       <ProfileHeader />
@@ -25,6 +28,11 @@ export default function Home() {
       <Divider />
       <ProjectsSection />
       <Divider />
+      <ComponentsTable />
+      <Divider />
+      <FeaturedBlocks />
+      <Divider />
+      <LatestBlogs />
       <LetsTalk />
       <Quote />
     </main>

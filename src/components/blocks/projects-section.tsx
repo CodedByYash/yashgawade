@@ -1,3 +1,4 @@
+import { ViewAll } from "@/components/view-all";
 import { Band, SectionHeading } from "@/components/panel";
 import { ProjectRow } from "@/components/project-row";
 import { projects } from "@/data/projects";
@@ -16,6 +17,7 @@ export function ProjectsSection() {
           <ProjectRow project={project} />
         </Band>
       ))}
+      <ViewAll href="/projects" label="View all projects" />
     </section>
   );
 }
