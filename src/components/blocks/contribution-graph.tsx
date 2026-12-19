@@ -43,7 +43,9 @@ export async function ContributionGraph() {
             @CodedByYash
           </a>
         </p>
-        <Reveal as="div" kind="fade" className="mt-3 overflow-x-auto pb-2" data-lenis-prevent>
+        {/* direction: rtl starts the scroller at the right edge, so phones open on the latest weeks */}
+        <div className="mt-3 overflow-x-auto pb-2 [direction:rtl]" data-lenis-prevent>
+        <Reveal as="div" kind="fade" className="w-max min-w-[640px] [direction:ltr]">
           <svg
             width={width}
             height={height}
@@ -76,6 +78,7 @@ export async function ContributionGraph() {
             )}
           </svg>
         </Reveal>
+        </div>
         <div className="mt-1 flex items-center justify-end gap-1.5 font-mono text-[10px] text-label">
           Less
           {levelFill.map((f, i) => (

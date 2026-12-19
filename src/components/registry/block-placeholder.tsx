@@ -14,14 +14,14 @@ const ShineCtx = createContext(true);
 function Sk({ className = "", delay = 0, round = true }: { className?: string; delay?: number; round?: boolean }) {
   const shine = useContext(ShineCtx);
   return (
-    <span className={`relative block shrink-0 overflow-hidden bg-chip-line/70 ${round ? "rounded-full" : "rounded-md"} ${className}`}>
+    <span className={`relative block shrink-0 overflow-hidden bg-foreground/[0.09] ring-1 ring-inset ring-foreground/[0.06] ${round ? "rounded-full" : "rounded-md"} ${className}`}>
       {shine && (
         <motion.span
           aria-hidden
           className="absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-transparent via-foreground/25 to-transparent"
           initial={{ x: "-120%" }}
           animate={{ x: "260%" }}
-          transition={{ duration: 1.6, repeat: Infinity, ease: "linear", delay, repeatDelay: 0.5 }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: "linear", delay, repeatDelay: 45 }}
         />
       )}
     </span>

@@ -15,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: at("/blogs") },
     { url: at("/projects") },
     { url: at("/resume") },
+    { url: at("/feedback") },
     ...caseStudies.map((c) => ({ url: at(`/projects/${c.slug}`) })),
     ...componentItems.map((item) => ({ url: at(`/components/${item.slug}`) })),
     ...blockItems.map((item) => ({ url: at(`/blocks/${item.slug}`) })),

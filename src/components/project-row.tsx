@@ -1,7 +1,7 @@
 "use client";
 
 import { Icon } from "@/components/icon";
-import { Glint, Item, Letters, Reveal, Stagger } from "@/components/motion";
+import { Glint, Item, Reveal, Stagger } from "@/components/motion";
 import { Collapse, UnfoldIcon, useDisclosure } from "@/components/disclosure";
 import Link from "next/link";
 import { ExpandableTags } from "@/components/tag-list";
@@ -25,7 +25,7 @@ export function ProjectRow({ project }: { project: Project }) {
 
         <div className="min-w-0 flex-1">
           <h3 className="text-lg font-semibold leading-normal">
-            <Letters text={project.name} />
+            {project.name}
           </h3>
           <p className="flex items-center gap-1 text-sm font-medium text-muted">
             <span>{project.start} -</span>
@@ -97,7 +97,7 @@ export function ProjectRow({ project }: { project: Project }) {
               <Reveal as="div" kind="fade">
                 <Link
                   href={`/projects/${project.slug}`}
-                  className="inline-flex items-center gap-1 font-mono text-xs font-medium text-nav-muted transition-colors hover:text-foreground"
+                  className="inline-flex items-center gap-1 font-mono text-xs font-medium text-nav-muted transition-colors hover:text-accent"
                 >
                   Read the case study
                   <Icon name="hugeicons:arrow-right-01" size={14} />

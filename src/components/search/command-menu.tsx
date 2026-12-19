@@ -13,7 +13,7 @@ import { rankGroups, splitMatches } from "./rank";
 import type { SearchGroup, SearchItem } from "./types";
 
 const kbd =
-  "rounded bg-kbd px-1.5 py-0.5 font-nav text-[11px] font-medium leading-[13px] text-kbd-text";
+  "rounded bg-kbd px-1.5 py-0.5 font-sans text-[11px] font-medium leading-[13px] text-kbd-text";
 
 /** Wraps matched text in a subtle underline so people see why a result showed up. */
 function Highlight({ text, query }: { text: string; query: string }) {

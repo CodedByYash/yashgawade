@@ -1,7 +1,6 @@
 "use client";
 
 import { Collapse, UnfoldIcon, useDisclosure } from "@/components/disclosure";
-import { Letters } from "@/components/motion";
 import { MetaRow, TimelineRail } from "@/components/timeline";
 import type { IconName } from "@/lib/icons.generated";
 
@@ -34,7 +33,7 @@ export function TimelineEntry({
             className="flex w-full items-center justify-between gap-4 text-left"
           >
             <span>
-              <Letters text={title} />
+              {title}
             </span>
             <UnfoldIcon open={open} />
           </button>

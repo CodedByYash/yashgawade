@@ -29,21 +29,21 @@ const viewport = { once: true, margin: "0px 0px -8% 0px" } as const;
 
 type Dir = "up" | "down" | "left" | "right" | "blur-right" | "soft";
 
-const DIRS: Record<Dir, { x: number; y: number; blur: number; scale: number }> = {
-  up: { x: 0, y: 14, blur: 6, scale: 1 },
-  down: { x: 0, y: -14, blur: 6, scale: 1 },
-  right: { x: -20, y: 0, blur: 6, scale: 1 },
-  left: { x: 20, y: 0, blur: 6, scale: 1 },
-  "blur-right": { x: -12, y: 0, blur: 9, scale: 0.96 },
-  soft: { x: 0, y: 14, blur: 8, scale: 0.94 },
+const DIRS: Record<Dir, { x: number; y: number; scale: number }> = {
+  up: { x: 0, y: 8, scale: 1 },
+  down: { x: 0, y: -8, scale: 1 },
+  right: { x: -12, y: 0, scale: 1 },
+  left: { x: 12, y: 0, scale: 1 },
+  "blur-right": { x: -8, y: 0, scale: 0.98 },
+  soft: { x: 0, y: 8, scale: 0.97 },
 };
 
 const SPEEDS = {
-  normal: { step: 0.1, dur: 0.8 },
-  slow: { step: 0.09, dur: 1.2 },
-  fast: { step: 0.06, dur: 0.7 },
-  /** Bullet points: a clearly visible one-by-one rhythm. */
-  list: { step: 0.14, dur: 0.85 },
+  normal: { step: 0.05, dur: 0.4 },
+  slow: { step: 0.06, dur: 0.5 },
+  fast: { step: 0.03, dur: 0.3 },
+  /** Bullet points: quick, but still one by one. */
+  list: { step: 0.06, dur: 0.4 },
 } as const;
 
 const StaggerContext = createContext<{ dir: Dir; dur: number }>({ dir: "up", dur: 0.8 });
@@ -98,7 +98,7 @@ export function Stagger({
   );
 }
 
-/** One child of a <Stagger>: it rises, slides and sharpens in on its turn. */
+/** One child of a <Stagger>: it rises and fades in on its turn. */
 export function Item({
   as = "li",
   className,
@@ -113,8 +113,8 @@ export function Item({
   const Tag = itemTags[as] as typeof motion.div;
   const variants = useMemo<Variants>(
     () => ({
-      hidden: { opacity: 0, x: d.x, y: d.y, scale: d.scale, filter: `blur(${d.blur}px)` },
-      show: { opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)", transition: { duration: dur, ease } },
+      hidden: { opacity: 0, x: d.x, y: d.y, scale: d.scale },
+      show: { opacity: 1, x: 0, y: 0, scale: 1, transition: { duration: dur, ease } },
     }),
     [d, dur],
   );
@@ -131,15 +131,15 @@ export function Item({
 
 const revealKinds = {
   fade: {
-    hidden: { opacity: 0, y: 12, filter: "blur(4px)" },
-    show: { opacity: 1, y: 0, filter: "blur(0px)" },
-    duration: 0.9,
+    hidden: { opacity: 0, y: 8 },
+    show: { opacity: 1, y: 0 },
+    duration: 0.45,
     ease: ease,
   },
   wipe: {
     hidden: { clipPath: "inset(0 100% 0 0)" },
     show: { clipPath: "inset(0 0% 0 0)" },
-    duration: 0.9,
+    duration: 0.6,
     ease: ease,
   },
   draw: {
@@ -149,9 +149,9 @@ const revealKinds = {
     ease: ease,
   },
   pop: {
-    hidden: { opacity: 0, scale: 0.4, rotate: -18, filter: "blur(6px)" },
-    show: { opacity: 1, scale: 1, rotate: 0, filter: "blur(0px)" },
-    duration: 0.9,
+    hidden: { opacity: 0, scale: 0.6, rotate: -12 },
+    show: { opacity: 1, scale: 1, rotate: 0 },
+    duration: 0.5,
     ease: [0.34, 1.56, 0.64, 1],
   },
 } as const;
@@ -194,11 +194,11 @@ export function Reveal({
 
 const enterKinds = {
   /** Navbar items: drop in from above. */
-  drop: { from: { opacity: 0, y: -10, filter: "blur(4px)" }, to: { opacity: 1, y: 0, filter: "blur(0px)" }, ease: ease },
+  drop: { from: { opacity: 0, y: -8 }, to: { opacity: 1, y: 0 }, ease: ease },
   /** Small badges: spring in. */
   pop: {
-    from: { opacity: 0, scale: 0.4, rotate: -18, filter: "blur(6px)" },
-    to: { opacity: 1, scale: 1, rotate: 0, filter: "blur(0px)" },
+    from: { opacity: 0, scale: 0.6, rotate: -12 },
+    to: { opacity: 1, scale: 1, rotate: 0 },
     ease: [0.34, 1.56, 0.64, 1],
   },
   /** Pictures: a short rise. */
@@ -284,16 +284,15 @@ export function Letters({ text }: { text: string }) {
 }
 
 const wordVariants: Variants = {
-  hidden: { opacity: 0, y: "0.6em", filter: "blur(6px)" },
+  hidden: { opacity: 0, y: "0.4em" },
   show: (i: number) => ({
     opacity: 1,
     y: "0em",
-    filter: "blur(0px)",
-    transition: { duration: 0.7, ease, delay: i * 0.06 },
+    transition: { duration: 0.4, ease, delay: i * 0.03 },
   }),
 };
 
-/** A sentence that arrives one word at a time, each rising and sharpening. */
+/** A sentence that arrives one word at a time. */
 export function Words({ text, className, delay = 0 }: { text: string; className?: string; delay?: number }) {
   const reduce = useReducedMotion();
   return (
@@ -304,7 +303,7 @@ export function Words({ text, className, delay = 0 }: { text: string; className?
       {text.split(" ").map((word, i) => (
         <span key={i}>
           {i > 0 && " "}
-          <motion.span className="inline-block" variants={wordVariants} custom={i + delay / 0.06}>
+          <motion.span className="inline-block" variants={wordVariants} custom={i + delay / 0.03}>
             {word}
           </motion.span>
         </span>
@@ -371,7 +370,7 @@ export function Glint({ index = 0, ring = true }: { index?: number; ring?: boole
 /* Lines and dividers                                                  */
 /* ------------------------------------------------------------------ */
 
-/** 40px hatched divider: wipes in once, then the stripes crawl slowly. */
+/** 40px hatched divider: wipes in once. */
 export function Hatch() {
   const reduce = useReducedMotion();
   return (
@@ -384,14 +383,10 @@ export function Hatch() {
             initial: { clipPath: "inset(0 100% 0 0)" },
             whileInView: { clipPath: "inset(0 0% 0 0)" },
             viewport,
-            transition: { duration: 0.9, ease },
+            transition: { duration: 0.6, ease },
           })}
     >
-      <motion.div
-        className="hatch size-full"
-        animate={reduce ? undefined : { backgroundPosition: ["0px 0px", "10px 0px"] }}
-        transition={{ duration: 3.5, ease: "linear", repeat: Infinity }}
-      />
+      <div className="hatch size-full" />
     </motion.div>
   );
 }

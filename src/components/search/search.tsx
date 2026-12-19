@@ -65,7 +65,7 @@ export function Search({ groups }: { groups: SearchGroup[] }) {
         className="flex size-9 shrink-0 items-center justify-center text-nav-muted transition-colors hover:text-foreground sm:h-[33px] sm:w-[91px] sm:justify-start sm:gap-3 sm:px-2"
       >
         <Icon name="hugeicons:search-01" size={16} className="max-sm:size-5" />
-        <kbd className="rounded bg-kbd px-1.5 py-0.5 font-nav text-[11px] font-medium leading-[13px] text-kbd-text max-sm:hidden">
+        <kbd className="rounded bg-kbd px-1.5 py-0.5 font-sans text-[11px] font-medium leading-[13px] text-kbd-text max-sm:hidden">
           {apple ? "⌘K" : "Ctrl+K"}
         </kbd>
       </button>

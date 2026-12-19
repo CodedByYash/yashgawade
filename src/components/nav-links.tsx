@@ -14,7 +14,7 @@ export function NavLinks() {
   const pathname = usePathname();
   return (
     <nav aria-label="Primary">
-      <ul className="flex items-center gap-3 font-nav text-sm font-medium min-[360px]:gap-4 sm:gap-6">
+      <ul className="flex items-center gap-3 font-sans text-sm font-medium min-[360px]:gap-4 sm:gap-6">
         {nav.map((item, index) => {
           const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
           return (
@@ -35,7 +35,7 @@ export function NavLinks() {
                 {/* The current-page line grows from the left; no shared layout animation, so scroll position can't throw it off. */}
                 <motion.span
                   aria-hidden
-                  className="absolute inset-x-0 bottom-2 h-px origin-left bg-nav-active"
+                  className="absolute inset-x-0 bottom-2 h-px origin-left bg-accent"
                   initial={false}
                   animate={{ scaleX: active ? 1 : 0, opacity: active ? 1 : 0 }}
                   transition={{ duration: duration.slow, ease }}

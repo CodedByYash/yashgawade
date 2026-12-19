@@ -1,9 +1,13 @@
 import { ViewAll } from "@/components/view-all";
 import { Band, SectionHeading } from "@/components/panel";
 import { ProjectRow } from "@/components/project-row";
-import { projects } from "@/data/projects";
+import { projects as allProjects } from "@/data/projects";
 
-/** Collapsible project rows; the first one opens by default. */
+// The three strongest for a frontend / design-engineer role; the rest live on /projects.
+const featured = ["stockpilot", "portfolio", "community-app"];
+const projects = featured.map((slug) => allProjects.find((p) => p.slug === slug)).filter((p) => p !== undefined);
+
+/** Three featured projects as collapsible rows; the first opens by default. */
 export function ProjectsSection() {
   return (
     <section aria-labelledby="projects">

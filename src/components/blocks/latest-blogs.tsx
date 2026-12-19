@@ -4,10 +4,12 @@ import { Band, Divider, SectionHeading } from "@/components/panel";
 import { ViewAll } from "@/components/view-all";
 import { formatDate, getPosts } from "@/lib/blogs";
 
-/** The four newest posts. Renders nothing until at least one post is published. */
+/** The four newest posts. Renders nothing until at least three posts are published. */
 export async function LatestBlogs() {
-  const posts = (await getPosts()).slice(0, 4);
-  if (posts.length === 0) return null;
+  const all = await getPosts();
+  // A single post looks unfinished here; the section appears once there are three.
+  if (all.length < 3) return null;
+  const posts = all.slice(0, 4);
   return (
     <>
     <section aria-labelledby="latest-blogs">

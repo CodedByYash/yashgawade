@@ -54,8 +54,10 @@
 
   --kbd: light-dark(#e8e8e9, #616161);
   --kbd-text: light-dark(#71717b, #ffffff);
-  --focus: light-dark(#71717a, #959ec0); /* keyboard focus ring */
-  --selection: light-dark(#dbe0f3, #3b3f55);
+  --focus: light-dark(#d9382c, #ff6a5c); /* keyboard focus ring */
+  --selection: light-dark(#ffd9d4, #5a2a26);
+  /* The one accent: a hanko-seal red. Used for the current-page line, selection, focus and link hovers only. */
+  --accent: light-dark(#d9382c, #ff6a5c);
 
   --backdrop: light-dark(rgb(9 9 11 / 0.35), rgb(0 0 0 / 0.6)); /* behind the search menu */
   --popup-shadow: light-dark(rgb(9 9 11 / 0.25), rgb(0 0 0 / 0.85));
@@ -71,6 +73,7 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-accent: var(--accent);
   --color-foreground: var(--foreground);
   --color-line: var(--line);
   --color-muted: var(--muted);
@@ -104,7 +107,6 @@
   --font-sans: var(--f-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--f-mono), ui-monospace, SFMono-Regular, monospace;
   --font-hand: var(--f-caveat), cursive;
-  --font-nav: var(--f-inter), ui-sans-serif, system-ui, sans-serif;
 
   /* 780px content column from the 1440px frame */
   --container-column: 780px;

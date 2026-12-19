@@ -35,14 +35,14 @@ export function ComponentCard({
     >
       <div className="relative flex min-h-48 flex-1 items-center justify-center overflow-hidden p-8">
         <DottedGlow
-          className="pointer-events-none absolute inset-0 size-full text-foreground/70 [mask-image:radial-gradient(ellipse_at_center,transparent_22%,#000_85%)]"
+          className="pointer-events-none absolute inset-0 size-full text-foreground/80 blur-[0.4px] [mask-image:radial-gradient(ellipse_at_center,transparent_18%,#000_58%,transparent_104%)]"
         />
         {corners.map((c) => (
           <motion.span
             key={c}
             aria-hidden
             className={`absolute size-3 border-chip-line ${c}`}
-            variants={{ rest: { scale: 1, opacity: 0.7 }, hover: { scale: 1.9, opacity: 1, transition: { duration: 0.35, ease } } }}
+            variants={{ rest: { scale: 1, opacity: 0.45 }, hover: { scale: 1.9, opacity: 1, transition: { duration: 0.35, ease } } }}
             style={{ transformOrigin: "center" }}
           />
         ))}

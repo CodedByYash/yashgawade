@@ -2,15 +2,9 @@ import type { IconName } from "@/lib/icons.generated";
 
 export const profile = {
   name: "Yash Gawade",
-  tagline: "I design and build thoughtful digital experiences.",
-  // Shown one after another under the name; the first is also the static fallback.
-  taglines: [
-    "I design and build thoughtful digital experiences.",
-    "Frontend and full-stack developer from Pune.",
-    "I turn ideas into fast, accessible interfaces.",
-    "Building real-time apps with Next.js and Node.js.",
-  ],
-  role: "Frontend Developer",
+  tagline: "Frontend developer and design engineer from Pune.",
+  taglines: ["Frontend developer and design engineer from Pune."],
+  role: "Frontend Developer & Design Engineer",
   location: "Pune, India",
   email: "gawadeyash0@gmail.com",
   timeZone: "Asia/Kolkata",
@@ -18,11 +12,11 @@ export const profile = {
   avatar: "/avatar.png",
   site: "yashgawade.com",
   summary:
-    "A UI/UX designer and developer crafting thoughtful digital experiences.",
+    "Frontend developer and design engineer based in Pune, India.",
   intro: [
-    "I’m Yash Gawade a designer and developer who enjoys turning ideas into clean, interactive digital experiences.",
-    "I’m obsessed with the details that make a product feel right from thoughtful layouts and smooth interactions to the code behind them. I love exploring new technologies, experimenting with interfaces, and building things that are both beautiful and useful.",
-    "These days, I’m exploring UI/UX, frontend development, full-stack applications, and AI while building projects that challenge me to learn something new.",
+    "I’m Yash Gawade, a frontend developer and design engineer in Pune. I build interfaces in React and Next.js, and I design them in Figma first.",
+    "Recently I built StockPilot, a multi-warehouse inventory system with an MCP server that lets an AI assistant run it, and this site, which ships its own library of components and blocks with their source.",
+    "I graduated in AI & Data Science in 2025 and interned on AWS cloud projects. I’m looking for a frontend or design engineering role.",
   ],
 } as const;
 

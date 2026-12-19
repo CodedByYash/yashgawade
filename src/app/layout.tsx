@@ -12,7 +12,6 @@ import { themeScript } from "@/lib/theme";
 
 const manrope = localFont({ src: "./fonts/manrope-latin-wght-normal.woff2", variable: "--f-manrope", display: "swap", weight: "200 800", adjustFontFallback: "Arial" });
 const geistMono = localFont({ src: "./fonts/geist-mono-latin-wght-normal.woff2", variable: "--f-mono", display: "swap", weight: "100 900", adjustFontFallback: false });
-const inter = localFont({ src: "./fonts/inter-latin-wght-normal.woff2", variable: "--f-inter", display: "swap", weight: "100 900", adjustFontFallback: "Arial" });
 // Only the quote uses the handwriting font, so it is not preloaded.
 const caveat = localFont({ src: "./fonts/caveat-latin-wght-normal.woff2", variable: "--f-caveat", display: "swap", weight: "400 700", preload: false });
 
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s — Yash Gawade",
   },
   description:
-    "I design and build thoughtful digital experiences. Frontend and full-stack developer based in Pune, India.",
+    "Frontend developer and design engineer in Pune, India. React, Next.js, motion and design systems.",
   keywords: ["Yash Gawade", "frontend developer", "full-stack developer", "design engineer", "React", "Next.js", "portfolio", "Pune"],
   authors: [{ name: "Yash Gawade", url: site.url }],
   alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
@@ -33,7 +32,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${manrope.variable} ${geistMono.variable} ${inter.variable} ${caveat.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${manrope.variable} ${geistMono.variable} ${caveat.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

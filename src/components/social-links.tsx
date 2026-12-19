@@ -8,7 +8,7 @@ import { ease } from "@/lib/motion";
 import type { SocialLink } from "@/data/profile";
 
 const box =
-  "relative flex size-[43px] items-center justify-center border border-dashed border-social-line bg-social-bg text-social-icon transition-colors duration-500";
+  "relative flex size-10 sm:size-[43px] items-center justify-center border border-dashed border-social-line bg-social-bg text-social-icon transition-colors duration-500";
 
 const marching = "hover:text-foreground";
 
@@ -22,7 +22,7 @@ const glyphSize = (name: string) => (name.startsWith("akar-icons:") ? 20 : 24);
 /** Square dashed social buttons. Entries without a URL yet render inert. */
 export function SocialButtons({ items }: { items: SocialLink[] }) {
   return (
-    <Stagger dir="right" className="flex flex-wrap gap-4">
+    <Stagger dir="right" className="flex flex-wrap gap-3 sm:gap-4">
       {items.map((item) => (
         <Item key={item.label}>
           {item.status ? (

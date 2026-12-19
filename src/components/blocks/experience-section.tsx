@@ -1,5 +1,5 @@
 import { Icon } from "@/components/icon";
-import { Glint, Item, Letters, Reveal, Stagger } from "@/components/motion";
+import { Glint, Item, Reveal, Stagger } from "@/components/motion";
 import { Band, SectionHeading } from "@/components/panel";
 import { ExpandableTags } from "@/components/tag-list";
 import { TimelineEntry } from "@/components/timeline-entry";
@@ -23,7 +23,7 @@ export function ExperienceSection() {
                 <Glint />
               </Reveal>
               <h3 className="text-xl font-semibold leading-[27px]">
-                <Letters text={job.company} />
+                {job.company}
               </h3>
             </div>
             <Reveal as="p" kind="fade" delay={0.3} className="text-sm font-medium text-muted">

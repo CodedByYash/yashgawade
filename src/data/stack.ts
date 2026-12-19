@@ -42,8 +42,6 @@ export const stack: StackGroup[] = [
       { name: "Gemini", icon: "ant-design:gemini-filled", href: "https://gemini.google.com" },
       { name: "Git", icon: "bi:git", href: "https://git-scm.com" },
       { name: "Github", icon: "akar-icons:github-fill", href: "https://github.com" },
-      { name: "Docker", icon: "ant-design:docker-outlined", href: "https://www.docker.com" },
-      { name: "Kubernetes", icon: "bxl:kubernetes", href: "https://kubernetes.io" },
     ],
   },
   {

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/icon";
 import { Band, Divider, SectionHeading } from "@/components/panel";
@@ -23,12 +25,24 @@ const label = "font-mono text-[11px] font-medium uppercase tracking-wide text-la
 const linkClass =
   "inline-flex items-center gap-1.5 border border-dashed border-chip-line bg-chip px-2.5 py-1 font-mono text-xs font-medium transition-colors hover:border-foreground";
 
+/** Screenshots dropped into public/projects/<slug>/ show up automatically, in file-name order. */
+function screenshots(slug: string) {
+  try {
+    return readdirSync(join(process.cwd(), "public", "projects", slug))
+      .filter((f) => /\.(png|jpe?g|webp|avif|gif)$/i.test(f))
+      .sort();
+  } catch {
+    return [];
+  }
+}
+
 export default async function CaseStudyPage({ params }: PageProps<"/projects/[slug]">) {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
   const study = getCaseStudy(slug);
   if (!project || !study) notFound();
 
+  const shots = screenshots(slug);
   const i = projects.indexOf(project);
   const next = projects[(i + 1) % projects.length];
 
@@ -64,6 +78,25 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
           </div>
         </div>
       </Band>
+
+      {shots.length > 0 && (
+        <section aria-labelledby="screens">
+          <SectionHeading id="screens">Screens</SectionHeading>
+          <Band edge="none" columnClassName="grid gap-4 p-4 sm:grid-cols-2">
+            {shots.map((f, n) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={f}
+                src={`/projects/${slug}/${f}`}
+                alt={`${project.name} screenshot ${n + 1}`}
+                loading="lazy"
+                className="w-full border border-dashed border-line"
+              />
+            ))}
+          </Band>
+          <Divider />
+        </section>
+      )}
 
       <section aria-labelledby="problem">
         <SectionHeading id="problem">Problem</SectionHeading>

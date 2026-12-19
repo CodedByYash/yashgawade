@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/icon";
 import { Item, Reveal, Stagger } from "@/components/motion";
+import { FooterQuote } from "@/components/blocks/quote";
 import { Band } from "@/components/panel";
 import { Logo } from "@/components/pixel-grid";
 import { SocialInline } from "@/components/social-links";
@@ -32,6 +33,8 @@ export function SiteFooter() {
         <span>{profile.site}</span>
         <span className="text-right">{profile.summary}</span>
       </Band>
+
+      <FooterQuote />
 
       <Band edge="bottom" columnClassName="grid grid-cols-2 sm:grid-cols-4">
         <Stagger as="div" dir="down" offset={0} className={cell}>

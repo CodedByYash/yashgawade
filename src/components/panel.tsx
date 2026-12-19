@@ -1,4 +1,4 @@
-import { Hatch, Letters, Sweep } from "@/components/motion";
+import { Hatch } from "@/components/motion";
 import { cn } from "@/lib/utils";
 
 /**
@@ -48,11 +48,10 @@ export function Divider() {
 export function SectionHeading({ id, children }: { id?: string; children: React.ReactNode }) {
   return (
     // 33px text line + 1px above + the band's bottom line = the design's 35px heading.
-    <Band edge="bottom" className="relative" columnClassName="flex items-center px-4 pt-px">
+    <Band edge="bottom" columnClassName="flex items-center px-4 pt-px">
       <h2 id={id} className="text-2xl font-bold leading-[33px]">
-        {typeof children === "string" ? <Letters text={children} /> : children}
+        {children}
       </h2>
-      <Sweep />
     </Band>
   );
 }
